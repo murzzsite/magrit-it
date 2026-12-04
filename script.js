@@ -182,6 +182,12 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/PYB3HUD7NZ'
     setTimeout(() => { const n = $('#leadForm input[name="name"]'); n && n.focus({ preventScroll: true }); }, 900);
   });
 
+  /* hide floating button over the form */
+  const fab = $('.fab'), contactSec = $('#contact');
+  if (fab && contactSec && 'IntersectionObserver' in window) {
+    new IntersectionObserver(es => es.forEach(en => fab.classList.toggle('is-hidden', en.isIntersecting)), { threshold: 0.05 }).observe(contactSec);
+  }
+
   /* form → Worker → Telegram */
   const form = $('#leadForm'), msg = $('#msg');
   form && form.addEventListener('submit', async e => {
