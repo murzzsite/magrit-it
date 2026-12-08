@@ -207,7 +207,7 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/PYB3HUD7NZ'
     const orig = btn.textContent;
     btn.textContent = 'Отправляем...';
     const ctrl = new AbortController();
-    const to = setTimeout(() => ctrl.abort(), 15000);
+    const to = setTimeout(() => ctrl.abort(), 9000);
     try {
       const r = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: ctrl.signal });
       if (!r.ok) throw new Error('HTTP ' + r.status);
@@ -217,10 +217,25 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/PYB3HUD7NZ'
       paramsBox.hidden = true; params.value = '';
     } catch (err) {
       msg.classList.add('err');
-      msg.textContent = 'Не получилось отправить. Попробуйте ещё раз или напишите в Telegram @sergey_magrit.';
+      // Запасной путь без VPN: письмо с уже заполненными полями
+      const text = ['Имя: ' + payload.name, 'Контакт: ' + payload.contact, 'Компания: ' + (payload.company || ''), 'Задача: ' + (payload.task || ''), payload.params ? 'Параметры: ' + payload.params : ''].join('\n');
+      const a = document.createElement('a');
+      a.href = 'mailto:info@magritt.ru?subject=' + encodeURIComponent('Заявка с сайта') + '&body=' + encodeURIComponent(text);
+      a.textContent = 'отправьте её письмом (поля уже заполнены)';
+      msg.append('Форма не отправилась, ', a, ' или позвоните +7 (495) 109-49-31.');
     } finally {
       clearTimeout(to);
       btn.disabled = false; btn.textContent = orig;
     }
+  });
+})();
+
+(() => {
+  const b = document.getElementById('useSample'), t = document.getElementById('task');
+  if (!b || !t) return;
+  b.addEventListener('click', () => {
+    t.value = ['Нужен: ', 'Локация: ', 'Процессор, RAM, диски: ', 'Интернет-канал, IP: ', 'Удалённая настройка: ', 'Планы по расширению: ', 'Доступ на площадку: ', 'Бюджет: ', 'Цена нужна до: ', 'Запуск не позднее: '].join('\n');
+    t.rows = 11;
+    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
   });
 })();

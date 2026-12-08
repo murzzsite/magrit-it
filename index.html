@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..800&family=Golos+Text:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="motion.css">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 <script type="application/ld+json">{
  "@context": "https://schema.org",
  "@graph": [
@@ -73,7 +73,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
-<script src="script.js?v=4" defer></script>
+<script src="script.js?v=5" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">К содержимому</a>
@@ -217,6 +217,38 @@
       </dl>
       <footer class="sheet__f">Так выглядит каждый вариант в подборке. Конкретные цифры появляются после разбора вашей задачи.</footer>
     </article>
+  </div>
+</section>
+
+<!-- SAMPLE REQUEST -->
+<section class="sample" id="sample" aria-labelledby="sample-h">
+  <div class="wrap">
+    <h2 id="sample-h">Пример целевого запроса</h2>
+    <p class="sample__lead">Быстрее всего мы сможем помочь, получив такой запрос.</p>
+    <div class="sample__grid">
+      <div class="sample__doc" id="sampleDoc">
+        <p class="sample__title">Нужен базовый физический сервер в аренду</p>
+        <ul>
+          <li>Локации: сервер в аренду в России, Москве</li>
+          <li>Процессор: 8 x 2.40 GHz (1 x Intel Xeon L5630) или выше</li>
+          <li>RAM: 6 ГБ</li>
+          <li>Место на диске: 2 x 240 SSD</li>
+          <li>Интернет-канал: от 100 Мбит/с, 1 IP</li>
+          <li>Возможности удалённой настройки IPMI</li>
+          <li>Возможно, нужно будет арендовать более мощный сервер рядом под другой проект</li>
+          <li>Если мы увеличимся в числе оборудования, понадобится интернет-канал на 500 Мбит/с без ограничения трафика (или месячный объём трафика от 50 Гбайт)</li>
+          <li>Возможно, понадобится резервный интернет-канал на 100 Мбит/с с защитой от DDoS</li>
+          <li>Возможность увеличить конфигурацию в 2 раза</li>
+          <li>Доступ на площадку к оборудованию нужен в выходные дни и ночные часы</li>
+          <li>Бюджет: на стартовую конфигурацию до ___</li>
+          <li>Сориентироваться по цене нужно в течение ___ дней или до ___ даты</li>
+          <li>Запуститься на новой площадке хотим не позднее [дата, месяц, год]</li>
+          <li>Контакты: контактное лицо, компания, телефон, email, Telegram</li>
+        </ul>
+        <button type="button" class="btn" id="useSample">Взять за основу и заполнить своё</button>
+      </div>
+      <div class="sample__art"><svg viewBox="0 0 300 360" role="img" aria-label="Сервер в серверной стойке"><rect x="14" y="10" width="272" height="340" rx="12" fill="#0E3F4E"/><path d="M26 22v316M274 22v316" stroke="#2C6D7E" stroke-width="5" stroke-dasharray="3 9"/><rect x="38" y="36" width="224" height="22" rx="3" fill="#14566A"/><rect x="38" y="66" width="224" height="22" rx="3" fill="#14566A"/><rect x="38" y="96" width="224" height="22" rx="3" fill="#14566A"/><rect x="38" y="216" width="224" height="22" rx="3" fill="#14566A"/><rect x="38" y="246" width="224" height="22" rx="3" fill="#14566A"/><rect x="38" y="276" width="224" height="22" rx="3" fill="#14566A"/><rect x="38" y="306" width="224" height="22" rx="3" fill="#14566A"/><circle cx="52" cy="47" r="3" fill="#B5F04A"/><path d="M180 47h66" stroke="#4A8796" stroke-width="3" stroke-dasharray="6 5"/><circle cx="52" cy="77" r="3" fill="#B5F04A"/><path d="M180 77h66" stroke="#4A8796" stroke-width="3" stroke-dasharray="6 5"/><circle cx="52" cy="107" r="3" fill="#B5F04A"/><path d="M180 107h66" stroke="#4A8796" stroke-width="3" stroke-dasharray="6 5"/><circle cx="52" cy="227" r="3" fill="#B5F04A"/><path d="M180 227h66" stroke="#4A8796" stroke-width="3" stroke-dasharray="6 5"/><circle cx="52" cy="257" r="3" fill="#B5F04A"/><path d="M180 257h66" stroke="#4A8796" stroke-width="3" stroke-dasharray="6 5"/><circle cx="52" cy="287" r="3" fill="#B5F04A"/><path d="M180 287h66" stroke="#4A8796" stroke-width="3" stroke-dasharray="6 5"/><circle cx="52" cy="317" r="3" fill="#B5F04A"/><path d="M180 317h66" stroke="#4A8796" stroke-width="3" stroke-dasharray="6 5"/><rect x="34" y="134" width="232" height="72" rx="6" fill="#C9F4E4" stroke="#00B8AB" stroke-width="4"/><rect x="50" y="148" width="30" height="44" rx="3" fill="#0E3F4E"/><circle cx="65" cy="182" r="3" fill="#00B8AB"/><rect x="86" y="148" width="30" height="44" rx="3" fill="#0E3F4E"/><circle cx="101" cy="182" r="3" fill="#00B8AB"/><rect x="122" y="148" width="30" height="44" rx="3" fill="#0E3F4E"/><circle cx="137" cy="182" r="3" fill="#00B8AB"/><rect x="158" y="148" width="30" height="44" rx="3" fill="#0E3F4E"/><circle cx="173" cy="182" r="3" fill="#00B8AB"/><circle cx="228" cy="170" r="9" fill="#B5F04A"/><path d="M204 156v28M246 156v28" stroke="#0E3F4E" stroke-width="3"/></svg></div>
+    </div>
   </div>
 </section>
 
@@ -412,7 +444,8 @@
         <p>Задача слишком большая, слишком маленькая или нет ресурсов? Подберём клиенту решение из партнёрских сервисов, а вы заработаете на рекомендации.</p>
       </article>
     </div>
-    <a class="btn" href="https://t.me/sergey_magrit" target="_blank" rel="noopener" data-magnetic>Обсудить партнёрство</a>
+    <a class="btn" href="mailto:info@magritt.ru?subject=%D0%9F%D0%B0%D1%80%D1%82%D0%BD%D1%91%D1%80%D1%81%D1%82%D0%B2%D0%BE%20%D1%81%20Magrit" data-magnetic>Обсудить партнёрство</a>
+    <p class="partners__alt">Письмо на info@magritt.ru или <a href="https://t.me/sergey_magrit" target="_blank" rel="noopener">Telegram @sergey_magrit</a></p>
   </div>
 </section>
 
@@ -427,15 +460,15 @@
       </details>
       <details>
         <summary>Нужно ли техническое задание?</summary>
-        <p>Нет, можно начать с описания задачи своими словами. Требования, бюджет и ограничения уточним вместе на консультации.</p>
+        <p>Нет, можно начать с описания задачи своими словами. Требования, бюджет и ограничения уточним вместе на консультации. Но для старта полезно собрать текущие вводные, требования и ожидания в одном месте.</p>
       </details>
       <details>
         <summary>С кем я заключаю договор?</summary>
-        <p>Решение выбираете вы, договор заключаете напрямую с исполнителем. Magrit помогает сформулировать задачу, проверить решение и остаётся на связи до запуска.</p>
+        <p>Решение выбираете вы, договор заключаете напрямую с исполнителем. Magrit помогает сформулировать задачу, собрать информацию от заказчика и для заказчика, проверить решение, познакомить с командой приоритетного исполнителя и остаётся на связи до запуска, чтобы не терять детали и время. При необходимости Magrit подберёт и другие сервисы по обслуживанию ИТ-инфраструктуры, тоже на прямом договоре с конкретным исполнителем.</p>
       </details>
       <details>
         <summary>Где находятся площадки?</summary>
-        <p>Больше всего вариантов в Москве, Московской области и Санкт-Петербурге, есть площадки в других городах России и в Европе. Где находитесь вы, значения не имеет.</p>
+        <p>Больше всего вариантов в Москве, Московской области и Санкт-Петербурге, есть площадки в других городах России и в Европе. Ваша локация имеет значение, если вы размещаете своё оборудование и его нужно настраивать вручную. Но арендовать выделенный сервер или облачную инфраструктуру можно полностью удалённо, с удалённой настройкой и загрузкой.</p>
       </details>
       <details>
         <summary>Подберёте площадку под 152-ФЗ, ФСТЭК или платёжные сервисы?</summary>
@@ -447,7 +480,11 @@
       </details>
       <details>
         <summary>Чем аренда в Европе отличается от России?</summary>
-        <p>Условия и ограничения зависят от локации, поэтому их уточняем под конкретную площадку и вашу задачу. Площадки в Европе доступны как из России, так и вне её.</p>
+        <p>Условия и ограничения зависят от локации, поэтому их уточняем под конкретную площадку и вашу задачу. GDPR (EU) и ФЗ-152 (RU) - не равноценные требования, соответствие им требует отдельного разговора, но подобрать площадку под такие требования можно. Площадки в Европе доступны как из России, так и вне её.</p>
+      </details>
+      <details>
+        <summary>А если я сам проработаю такие запросы? В чём будет отличие?</summary>
+        <p>Скорее всего: в скорости, в числе вариантов, числе отказов и безответных диалогов, объёме обратной связи и понятности решения. Мы строго за то, чтобы клиенты не считали нашу работу бесполезной и сначала сами попробовали пройти этот путь. Но мы знаем, что искать, понимаем, что требуется площадкам для оценки, и немного подсматриваем в будущее: как проект планирует развиваться и где может упереться в границы. Поэтому нам это удаётся делать проще и эффективнее. Можно совместить свои и наши усилия и получить весь спектр эмоций от погружения в проект.</p>
       </details>
     </div>
   </div>
