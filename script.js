@@ -217,12 +217,22 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/PYB3HUD7NZ'
       paramsBox.hidden = true; params.value = '';
     } catch (err) {
       msg.classList.add('err');
-      // Запасной путь без VPN: письмо с уже заполненными полями
-      const text = ['Имя: ' + payload.name, 'Контакт: ' + payload.contact, 'Компания: ' + (payload.company || ''), 'Задача: ' + (payload.task || ''), payload.params ? 'Параметры: ' + payload.params : ''].join('\n');
-      const a = document.createElement('a');
-      a.href = 'mailto:info@magritt.ru?subject=' + encodeURIComponent('Заявка с сайта') + '&body=' + encodeURIComponent(text);
-      a.textContent = 'отправьте её письмом (поля уже заполнены)';
-      msg.append('Форма не отправилась, ', a, ' или позвоните +7 (495) 109-49-31.');
+      // Запасной путь без VPN: письмо, копия текста и телефон
+      const text = ['Имя: ' + payload.name, 'Контакт: ' + payload.contact, 'Компания: ' + (payload.company || ''), 'Задача: ' + (payload.task || ''), payload.params ? 'Параметры: ' + payload.params : ''].join('\r\n').trim();
+      const link = (href, label) => { const a = document.createElement('a'); a.href = href; a.textContent = label; return a; };
+      let href = 'mailto:info@magritt.ru?subject=' + encodeURIComponent('Заявка с сайта');
+      const full = href + '&body=' + encodeURIComponent(text);
+      if (full.length < 1900) href = full; // длинные ссылки часть почтовых программ не открывает
+      const copy = document.createElement('button');
+      copy.type = 'button'; copy.className = 'fm__copy'; copy.textContent = 'Скопировать текст заявки';
+      const area = document.createElement('textarea');
+      area.readOnly = true; area.rows = 6; area.value = text; area.hidden = true; area.setAttribute('aria-label', 'Текст заявки');
+      copy.addEventListener('click', () => {
+        const manual = () => { area.hidden = false; area.select(); copy.textContent = 'Выделили текст ниже, скопируйте его'; };
+        if (!navigator.clipboard) return manual();
+        navigator.clipboard.writeText(text).then(() => { copy.textContent = 'Скопировано'; }, manual);
+      });
+      msg.append('Форма не отправилась. Скопируйте заявку и отправьте на info@magritt.ru со своей почты, ', link(href, 'откройте письмо'), ' или позвоните ', link('tel:+74951094931', '+7 (495) 109-49-31'), '.', copy, area);
     } finally {
       clearTimeout(to);
       btn.disabled = false; btn.textContent = orig;
