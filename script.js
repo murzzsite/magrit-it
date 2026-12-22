@@ -207,10 +207,28 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/PYB3HUD7NZ'
     const orig = btn.textContent;
     btn.textContent = 'Отправляем...';
     const ctrl = new AbortController();
-    const to = setTimeout(() => ctrl.abort(), 9000);
+    let timeout;
     try {
-      const r = await fetch(LEAD_ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload), signal: ctrl.signal });
-      if (!r.ok) throw new Error('HTTP ' + r.status);
+      // The relay reads JSON irrespective of Content-Type. A simple CORS request
+      // avoids a separate OPTIONS preflight, which may fail on filtered networks.
+      const send = async () => {
+        const response = await fetch(LEAD_ENDPOINT, {
+          method: 'POST',
+          headers: { 'Content-Type': 'text/plain;charset=UTF-8' },
+          body: JSON.stringify(payload),
+          signal: ctrl.signal
+        });
+        if (!response.ok) throw new Error('HTTP ' + response.status);
+        const result = await response.json();
+        if (result.ok !== true) throw new Error('Delivery not confirmed');
+      };
+      const deadline = new Promise((_, reject) => {
+        timeout = setTimeout(() => {
+          ctrl.abort();
+          reject(new Error('Delivery timeout'));
+        }, 6000);
+      });
+      await Promise.race([send(), deadline]);
       msg.classList.add('ok');
       msg.textContent = 'Заявка отправлена. Свяжемся с вами и пришлём варианты.';
       form.reset();
@@ -232,9 +250,9 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/PYB3HUD7NZ'
         if (!navigator.clipboard) return manual();
         navigator.clipboard.writeText(text).then(() => { copy.textContent = 'Скопировано'; }, manual);
       });
-      msg.append('Форма не отправилась. Скопируйте заявку и отправьте на info@magritt.ru со своей почты, ', link(href, 'откройте письмо'), ' или позвоните ', link('tel:+74951094931', '+7 (495) 109-49-31'), '.', copy, area);
+      msg.append('Подтверждение отправки не получено. Можно ', link(href, 'отправить заявку письмом'), ' на info@magritt.ru, скопировать её текст ниже или позвонить ', link('tel:+74951094931', '+7 (495) 109-49-31'), '. Поля заявки заполнены.', copy, area);
     } finally {
-      clearTimeout(to);
+      clearTimeout(timeout);
       btn.disabled = false; btn.textContent = orig;
     }
   });
