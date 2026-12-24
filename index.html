@@ -73,7 +73,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
-<script src="script.js?v=7" defer></script>
+<script src="script.js?v=8" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">К содержимому</a>
@@ -507,7 +507,7 @@
     </div>
     <form class="fm" id="leadForm" novalidate>
       <label>Как к вам обращаться<input type="text" name="name" autocomplete="name" required></label>
-      <label>Телефон или Telegram<input type="text" name="contact" autocomplete="tel" required placeholder="+7… или @ник"></label>
+      <label>Телефон, e-mail или Telegram<input type="text" name="contact" required placeholder="+7…, name@example.ru или @ник"></label>
       <label>Компания<input type="text" name="company" autocomplete="organization"></label>
       <label>Задача<textarea name="task" id="task" rows="4" placeholder="Что нужно, для какой системы, какие требования и бюджет"></textarea></label>
       <div class="fm__params" id="paramsBox" hidden>
@@ -519,7 +519,7 @@
       <label class="agree"><input type="checkbox" name="consent" id="consent"><span>Даю согласие на обработку персональных данных по <a href="privacy.html" target="_blank" rel="noopener">политике конфиденциальности</a></span></label>
       <button class="btn" type="submit" data-magnetic>Получить варианты</button>
       <p class="fm__help">При нестабильном соединении можно написать на <a href="mailto:info@magritt.ru">info@magritt.ru</a> или позвонить <a href="tel:+74951094931">+7 (495) 109-49-31</a>.</p>
-      <p class="fm__help">Адрес оператора персональных данных: 140180, МО, г. Жуковский, ул. Чкалова, д. 30/16.</p>
+
       <p class="fm__msg" id="msg" role="status" aria-live="polite"></p>
     </form>
   </div>

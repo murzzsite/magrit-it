@@ -198,7 +198,7 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/PYB3HUD7NZ'
     const payload = {};
     fd.forEach((v, k) => { payload[k] = String(v).trim(); });
     if (payload._gotcha) return;
-    if (!payload.name || !payload.contact) { msg.classList.add('err'); msg.textContent = 'Заполните имя и телефон или Telegram.'; return; }
+    if (!payload.name || !payload.contact) { msg.classList.add('err'); msg.textContent = 'Укажите имя и телефон, e-mail или Telegram.'; return; }
     if (!form.consent.checked) { msg.classList.add('err'); msg.textContent = 'Отметьте согласие на обработку персональных данных.'; return; }
     delete payload.consent; delete payload._gotcha;
     if (!payload.params) delete payload.params;
@@ -226,7 +226,7 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/PYB3HUD7NZ'
         timeout = setTimeout(() => {
           ctrl.abort();
           reject(new Error('Delivery timeout'));
-        }, 6000);
+        }, 15000);
       });
       await Promise.race([send(), deadline]);
       msg.classList.add('ok');
@@ -250,7 +250,7 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/PYB3HUD7NZ'
         if (!navigator.clipboard) return manual();
         navigator.clipboard.writeText(text).then(() => { copy.textContent = 'Скопировано'; }, manual);
       });
-      msg.append('Подтверждение отправки не получено. Можно ', link(href, 'отправить заявку письмом'), ' на info@magritt.ru, скопировать её текст ниже или позвонить ', link('tel:+74951094931', '+7 (495) 109-49-31'), '. Поля заявки заполнены.', copy, area);
+      msg.append('Браузер не получил подтверждение. Заявка могла дойти. Если мы не ответим, можно ', link(href, 'отправить заявку письмом'), ' на info@magritt.ru, скопировать её текст ниже или позвонить ', link('tel:+74951094931', '+7 (495) 109-49-31'), '. Поля заявки заполнены.', copy, area);
     } finally {
       clearTimeout(timeout);
       btn.disabled = false; btn.textContent = orig;
