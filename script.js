@@ -176,6 +176,7 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/PYB3HUD7NZ'
     if (!Object.keys(data).length) { hint.textContent = 'Отметьте хотя бы один параметр'; return; }
     const str = Object.keys(data).map(k => `${groups[k]}: ${data[k].join(', ')}`).join('; ');
     params.value = str;
+    params.dispatchEvent(new Event('input', { bubbles: true }));
     paramsText.textContent = str;
     paramsBox.hidden = false;
     scrollToEl($('#contact'));
@@ -190,10 +191,13 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/PYB3HUD7NZ'
 
   /* form → Worker → Telegram */
   const form = $('#leadForm'), msg = $('#msg');
-  form && form.addEventListener('submit', async e => {
-    e.preventDefault();
-    msg.className = 'fm__msg'; msg.textContent = '';
-    const btn = form.querySelector('button[type="submit"]');
+  const prepareMail = document.getElementById('prepareMail');
+  const clearMessage = () => {
+    msg.textContent = '';
+    msg.className = 'fm__msg';
+  };
+  const readLead = () => {
+    clearMessage();
     const fd = new FormData(form);
     const payload = {};
     fd.forEach((v, k) => { payload[k] = String(v).trim(); });
@@ -203,12 +207,56 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/PYB3HUD7NZ'
     delete payload.consent; delete payload._gotcha;
     if (!payload.params) delete payload.params;
     payload.source = 'Сайт Magrit: заявка на подбор';
+    return payload;
+  };
+  const offerEmail = (payload, uncertain) => {
+    const text = ['Имя: ' + payload.name, 'Контакт: ' + payload.contact, 'Компания: ' + (payload.company || ''), 'Задача: ' + (payload.task || ''), payload.params ? 'Параметры: ' + payload.params : ''].join('\r\n').trim();
+    const link = (href, label) => { const a = document.createElement('a'); a.href = href; a.textContent = label; return a; };
+    let href = 'mailto:info@magritt.ru?subject=' + encodeURIComponent('Заявка с сайта');
+    const full = href + '&body=' + encodeURIComponent(text);
+    const fits = full.length < 1900;
+    if (fits) href = full;
+    const copy = document.createElement('button');
+    copy.type = 'button'; copy.className = 'fm__copy'; copy.textContent = 'Скопировать текст заявки';
+    const area = document.createElement('textarea');
+    area.readOnly = true; area.rows = 6; area.value = text; area.hidden = true; area.setAttribute('aria-label', 'Текст заявки');
+    copy.addEventListener('click', () => {
+      const manual = () => { area.hidden = false; area.select(); copy.textContent = 'Выделили текст ниже, скопируйте его'; };
+      if (!navigator.clipboard) return manual();
+      navigator.clipboard.writeText(text).then(() => { copy.textContent = 'Скопировано'; }, manual);
+    });
+    if (uncertain) msg.append('Браузер не получил подтверждение. Заявка могла дойти. Если мы не ответим, воспользуйтесь почтой. ');
+    else msg.append('Заявка подготовлена. Сайт её не отправлял. ');
+    if (fits) {
+      msg.append(link(href, 'Открыть письмо'), ' на info@magritt.ru. Проверьте текст и нажмите «Отправить» в почтовом приложении. Если оно не открылось, скопируйте заявку и вставьте её в письмо.');
+    } else {
+      msg.append('Для длинной заявки сначала скопируйте текст кнопкой ниже. Затем ', link(href, 'откройте письмо'), ' на info@magritt.ru, вставьте текст и отправьте.');
+    }
+    msg.append(copy, area);
+  };
+  if (form && prepareMail) {
+    prepareMail.hidden = false;
+    prepareMail.addEventListener('click', () => {
+      const payload = readLead();
+      if (payload) offerEmail(payload, false);
+    });
+    form.addEventListener('input', () => {
+      if (!prepareMail.disabled && msg.textContent) clearMessage();
+    });
+  }
+  form && form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const btn = form.querySelector('button[type="submit"]');
+    if (btn.disabled) return;
+    const payload = readLead();
+    if (!payload) return;
+    if (prepareMail) prepareMail.disabled = true;
     btn.disabled = true;
     const orig = btn.textContent;
     btn.textContent = 'Отправляем...';
-    const ctrl = new AbortController();
     let timeout;
     try {
+      const ctrl = new AbortController();
       // The relay reads JSON irrespective of Content-Type. A simple CORS request
       // avoids a separate OPTIONS preflight, which may fail on filtered networks.
       const send = async () => {
@@ -235,24 +283,10 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/PYB3HUD7NZ'
       paramsBox.hidden = true; params.value = '';
     } catch (err) {
       msg.classList.add('err');
-      // Запасной путь без VPN: письмо, копия текста и телефон
-      const text = ['Имя: ' + payload.name, 'Контакт: ' + payload.contact, 'Компания: ' + (payload.company || ''), 'Задача: ' + (payload.task || ''), payload.params ? 'Параметры: ' + payload.params : ''].join('\r\n').trim();
-      const link = (href, label) => { const a = document.createElement('a'); a.href = href; a.textContent = label; return a; };
-      let href = 'mailto:info@magritt.ru?subject=' + encodeURIComponent('Заявка с сайта');
-      const full = href + '&body=' + encodeURIComponent(text);
-      if (full.length < 1900) href = full; // длинные ссылки часть почтовых программ не открывает
-      const copy = document.createElement('button');
-      copy.type = 'button'; copy.className = 'fm__copy'; copy.textContent = 'Скопировать текст заявки';
-      const area = document.createElement('textarea');
-      area.readOnly = true; area.rows = 6; area.value = text; area.hidden = true; area.setAttribute('aria-label', 'Текст заявки');
-      copy.addEventListener('click', () => {
-        const manual = () => { area.hidden = false; area.select(); copy.textContent = 'Выделили текст ниже, скопируйте его'; };
-        if (!navigator.clipboard) return manual();
-        navigator.clipboard.writeText(text).then(() => { copy.textContent = 'Скопировано'; }, manual);
-      });
-      msg.append('Браузер не получил подтверждение. Заявка могла дойти. Если мы не ответим, можно ', link(href, 'отправить заявку письмом'), ' на info@magritt.ru, скопировать её текст ниже или позвонить ', link('tel:+74951094931', '+7 (495) 109-49-31'), '. Поля заявки заполнены.', copy, area);
+      offerEmail(payload, true);
     } finally {
       clearTimeout(timeout);
+      if (prepareMail) prepareMail.disabled = false;
       btn.disabled = false; btn.textContent = orig;
     }
   });
@@ -264,6 +298,7 @@ const LEAD_ENDPOINT = 'https://lead-relay.leestygpt.workers.dev/lead/PYB3HUD7NZ'
   b.addEventListener('click', () => {
     t.value = ['Нужен: ', 'Локация: ', 'Процессор, RAM, диски: ', 'Интернет-канал, IP: ', 'Удалённая настройка: ', 'Планы по расширению: ', 'Доступ на площадку: ', 'Бюджет: ', 'Цена нужна до: ', 'Запуск не позднее: '].join('\n');
     t.rows = 11;
+    t.dispatchEvent(new Event('input', { bubbles: true }));
     document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
   });
 })();

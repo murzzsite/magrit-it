@@ -20,7 +20,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400..800&family=Golos+Text:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="motion.css">
-<link rel="stylesheet" href="styles.css?v=7">
+<link rel="stylesheet" href="styles.css?v=8">
 <script type="application/ld+json">{
  "@context": "https://schema.org",
  "@graph": [
@@ -73,7 +73,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
 <script src="https://cdn.jsdelivr.net/npm/@studio-freight/lenis@1.0.42/dist/lenis.min.js" defer></script>
-<script src="script.js?v=8" defer></script>
+<script src="script.js?v=9" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">К содержимому</a>
@@ -518,9 +518,9 @@
       <input class="hp" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label class="agree"><input type="checkbox" name="consent" id="consent"><span>Даю согласие на обработку персональных данных по <a href="privacy.html" target="_blank" rel="noopener">политике конфиденциальности</a></span></label>
       <button class="btn" type="submit" data-magnetic>Получить варианты</button>
-      <p class="fm__help">При нестабильном соединении можно написать на <a href="mailto:info@magritt.ru">info@magritt.ru</a> или позвонить <a href="tel:+74951094931">+7 (495) 109-49-31</a>.</p>
-
-      <p class="fm__msg" id="msg" role="status" aria-live="polite"></p>
+      <button class="fm__alt" id="prepareMail" type="button" aria-controls="msg" hidden>Подготовить письмо</button>
+      <div class="fm__msg" id="msg" role="status" aria-live="polite"></div>
+      <p class="fm__help">Можно также написать на <a href="mailto:info@magritt.ru">info@magritt.ru</a> или позвонить <a href="tel:+74951094931">+7 (495) 109-49-31</a>.</p>
     </form>
   </div>
 </section>

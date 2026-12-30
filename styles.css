@@ -362,3 +362,11 @@ details p{padding:0 0 22px;color:var(--muted);max-width:44em}
 
 .fm__help{font-size:.875rem;line-height:1.5;color:var(--muted);margin:0;overflow-wrap:anywhere}
 .fm__help a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+
+.fm__alt{min-height:44px;border:1.5px solid var(--ink);border-radius:14px;background:var(--surface);color:var(--ink);font:600 16px/1.35 var(--font-text);cursor:pointer;padding:10px 12px}
+.fm__alt:hover{background:var(--mint)}
+.fm__alt:focus-visible,.fm__copy:focus-visible{outline:3px solid var(--aqua-t);outline-offset:3px}
+.fm__msg{margin:0;line-height:1.5;overflow-wrap:anywhere;min-width:0}
+.fm__msg:empty{display:none}
+.fm__msg .fm__copy{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.fm__msg a{color:var(--ink);text-underline-offset:3px}
